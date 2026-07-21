@@ -1,0 +1,55 @@
+{
+  "claims": {
+    "C1_definition_exactness": {
+      "max_abs_scipy_vs_numpy": 0.0,
+      "max_abs_scipy_vs_official_torch": 8.459899447643693e-14,
+      "max_abs_numpy_vs_official_torch": 8.459899447643693e-14,
+      "n_instances": 40,
+      "def_check_abs_err": 0.0,
+      "VERDICT": "VERIFIED"
+    },
+    "C2_axiomatic_properties": {
+      "symmetry_max_abs_diff": 7.105427357601002e-15,
+      "nonneg_min_observed": 0.00017870392291663428,
+      "nonneg_fraction_negative": 0.0,
+      "nonneg_any_negative_counterexample": false,
+      "identity_self_distance": -1.0248628612430366e-09,
+      "identity_dropped_minweight_pt": 1.8583331054866647e-05,
+      "identity_dropped_pt_weight_abs": 0.0071954616866516975,
+      "triangle_violation": {
+        "dim": 2,
+        "dAB": 0.03215115889158282,
+        "dBC": 0.24986757470231225,
+        "dAC": 0.2823767539599753,
+        "violation": 0.00035802036608023613,
+        "t": 0.23949315574557534
+      },
+      "VERDICT_symmetry": "VERIFIED",
+      "VERDICT_nonneg": "VERIFIED",
+      "VERDICT_identity_self": "VERIFIED",
+      "VERDICT_no_triangle": "VERIFIED (counterexample found)"
+    },
+    "C3_limits": {
+      "t_to_0_values": [
+        0.5869395054733639,
+        0.16685886981412046,
+        0.05470965693368712,
+        0.01631714495844583,
+        0.005429931258141618
+      ],
+      "t_to_0_min_abs": 0.005429931258141618,
+      "t_to_inf_values": [
+        13.489575682141279,
+        13.965129310451179,
+        13.999674342094952,
+        13.999999999527635,
+        14.0,
+        14.0
+      ],
+      "t_to_inf_target_symdiff": 14,
+      "t_to_inf_abs_err_at_max_t": 0.0,
+      "monotone_large_t": true,
+      "VERDICT": "VERIFIED"
+    }
+  }
+}

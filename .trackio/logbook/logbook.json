@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "title": "Repro - Magnitude Distance (arXiv 2602.08859)",
+  "emoji": "🎯",
+  "space_id": null,
+  "paper": null,
+  "tags": [
+    "icml2026-repro",
+    "paper-9ylPoHEKed"
+  ],
+  "updated_at": "2026-07-21T15:51:14+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - Magnitude Distance (arXiv 2602.08859)",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "overview",
+        "title": "Overview",
+        "file": "pages/overview/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-1-definition",
+        "title": "Claim 1 — Definition",
+        "file": "pages/claim-1-definition/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-2-axiomatic",
+        "title": "Claim 2 — Axiomatic",
+        "file": "pages/claim-2-axiomatic/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-3-limits",
+        "title": "Claim 3 — Limits",
+        "file": "pages/claim-3-limits/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-4-high-dim-discrimination",
+        "title": "Claim 4 — High-dim discrimination",
+        "file": "pages/claim-4-high-dim-discrimination/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-5-maggn-speedup",
+        "title": "Claim 5 — MagGN speedup",
+        "file": "pages/claim-5-maggn-speedup/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-6-outlier-robustness",
+        "title": "Claim 6 — Outlier robustness",
+        "file": "pages/claim-6-outlier-robustness/page.md",
+        "children": []
+      },
+      {
+        "slug": "methods",
+        "title": "Methods",
+        "file": "pages/methods/page.md",
+        "children": []
+      },
+      {
+        "slug": "negative-controls",
+        "title": "Negative controls",
+        "file": "pages/negative-controls/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      }
+    ]
+  },
+  "agent_view_tokens": 3035,
+  "revision": "1784649074562877249"
+}
