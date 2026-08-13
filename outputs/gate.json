@@ -1,10 +1,27 @@
 {
-  "paper": "9ylPoHEKed",
-  "slug": "icml26-repro-9ylPoHEKed-magnitude-distance",
-  "title": "Magnitude Distance: A Geometric Measure of Dataset Similarity",
-  "arxiv": "2602.08859",
-  "gate_date": "2026-07-21",
-  "tests_passed": true,
+  "schema_version": 1,
+  "paper": {
+    "title": "Magnitude Distance: A Geometric Measure of Dataset Similarity",
+    "authors": [
+      "Sahel Torkamani",
+      "Henry Gouk",
+      "Rik Sarkar"
+    ],
+    "arxiv": "https://arxiv.org/abs/2602.08859",
+    "openreview": "https://openreview.net/forum?id=9ylPoHEKed"
+  },
+  "gate_date": "2026-08-13",
+  "tests_passed": false,
   "publication_gate_passed": true,
-  "gate_notes": "Local re-verification from clean state completed. C1/C2/C3 verified to machine precision (<=8.5e-14) across 3 independent solvers (scipy/numpy/upstream-torch). C6 (Thm 5.5 boundedness + outlier saturation vs unbounded Wasserstein) verified. C4 (Fig 2 high-dim discrimination) is an HONEST PARTIAL FALSIFICATION: against a proper median-heuristic MMD baseline, magnitude's discrimination collapses with D (z 18.8->0.9) while MMD stays strong -- the claim holds only against the paper's own sigma=1/sqrt(D) MMD which underflows to 0. C5 (MagGN GAN speedup) deferred (GPU training). Net: 4 verified claims / 8 pts. Negative controls: triangle-inequality counterexample (C2), bound-violation monitor (C6), MMD-collapse-vs-median caveat (C4). Secret-scan clean (no tokens/keys)."
+  "full_paper_reproduction": false,
+  "finite_proxies_passed": 4,
+  "finite_proxies_total": 6,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "overall": "INCONCLUSIVE",
+  "errors": [],
+  "notes": [
+    "PASS means the evidence package is internally consistent and honestly scoped.",
+    "PASS does not mean the paper has been fully reproduced."
+  ]
 }

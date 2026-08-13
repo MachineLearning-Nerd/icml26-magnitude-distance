@@ -1,16 +1,16 @@
-# Claim 2 — Axiomatic
+# C2 — Axiomatic proxy
 
+**Paper reference:** Theorem 5.2
 
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_12032a1aeb1b", "created_at": "2026-07-21T15:50:27+00:00", "title": "C2: Thm 5.2 axiomatic properties — VERIFIED"}
--->
-Magnitude distance is **symmetric, non-negative, identity-of-indiscernibles (up to magnitude equivalence), and violates the triangle inequality in R^D for D>1**.
+The finite probe checks symmetry on 50 pairs, non-negativity on 400 pairs,
+self-distance, and explicitly searches for the paper's stated
+triangle-inequality failure in dimension 2.
 
-**VERIFIED, with an explicit negative control.**
-- Symmetry: max-abs-diff **7.1e-15**
-- Non-negativity: **0** negative instances observed (min 1.8e-4)
-- Identity: self-distance **≈0** (−1e-9)
-- **Triangle inequality VIOLATED** — counterexample found: dim 2, `d(A,B)=0.032`, `d(B,C)=0.250`, `d(A,C)=0.282` → violation **3.6e-4** at t=0.239. (This is the key differentiator from a metric.)
+- Symmetry maximum difference: **6.20e-7**, using a recorded **1e-5** finite tolerance
+- Minimum observed non-negative distance: **1.79e-4**
+- Self-distance absolute value: **1.02e-9**
+- Triangle counterexample: violation **3.58e-4** at dimension 2
 
-Evidence: `outputs/core_claims.json → C2_axiomatic_properties`, `outputs/triangle_counterexample.json`.
+Status: **FINITE_AXIOMATIC_PROXY — pass**. The counterexample is a negative
+control; the finite checks are not a proof of the theorem or the complete
+magnitude-equivalence characterization.

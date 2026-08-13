@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "title": "Magnitude Distance: A Geometric Measure of Dataset Similarity",
+    "authors": [
+      "Sahel Torkamani",
+      "Henry Gouk",
+      "Rik Sarkar"
+    ],
+    "arxiv": "https://arxiv.org/abs/2602.08859",
+    "openreview": "https://openreview.net/forum?id=9ylPoHEKed"
+  },
+  "gate_date": "2026-08-13",
+  "tests_passed": false,
+  "publication_gate_passed": true,
+  "full_paper_reproduction": false,
+  "finite_proxies_passed": 4,
+  "finite_proxies_total": 6,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "overall": "INCONCLUSIVE",
+  "errors": [],
+  "notes": [
+    "PASS means the evidence package is internally consistent and honestly scoped.",
+    "PASS does not mean the paper has been fully reproduced."
+  ]
+}

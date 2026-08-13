@@ -1,14 +1,14 @@
-# Claim 3 — Limits
+# C3 — Limits
 
+**Paper reference:** Theorem 5.3
 
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_6739629902a0", "created_at": "2026-07-21T15:50:28+00:00", "title": "C3: Thm 5.3 limits — VERIFIED"}
--->
-`d_Mag → 0` as `t→0`; `d_Mag → |X △ Y|` (symmetric-difference cardinality) as `t→∞`.
+For one seeded pair of disjoint finite sets, the probe evaluates a small-scale
+grid and a large-scale grid.
 
-**VERIFIED.**
-- t→0: monotonically decreases to **5.4e-3** (→0)
-- t→∞: converges to symmetric-difference cardinality **14**, abs-err **0.0** at max t; monotone increasing for large t.
+- Small-scale magnitude distance reaches **5.43e-3**
+- Large-scale target is the symmetric-difference cardinality **14**
+- Large-scale absolute error at the largest tested scale: **2.38e-5**
+- Large-scale values are monotone on the tested grid
 
-Evidence: `outputs/core_claims.json → C3_limits`.
+Status: **FINITE_LIMIT_PROXY — pass**. One finite pair and a finite grid do not
+establish an asymptotic theorem.

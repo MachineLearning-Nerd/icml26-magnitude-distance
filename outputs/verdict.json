@@ -1,52 +1,209 @@
 {
-  "paper": "9ylPoHEKed",
-  "title": "Magnitude Distance: A Geometric Measure of Dataset Similarity",
-  "arxiv": "2602.08859",
-  "official_code": "saheltorkamani/Magnitude_Distance@51fa358",
-  "independent_verifier": "aidos-lab/magnipy",
-  "date": "2026-07-21",
+  "schema_version": 2,
+  "paper": {
+    "title": "Magnitude Distance: A Geometric Measure of Dataset Similarity",
+    "authors": [
+      "Sahel Torkamani",
+      "Henry Gouk",
+      "Rik Sarkar"
+    ],
+    "arxiv": "https://arxiv.org/abs/2602.08859",
+    "openreview": "https://openreview.net/forum?id=9ylPoHEKed"
+  },
+  "scope": "finite_proxy_audit",
+  "generated_on": "2026-08-13",
+  "source_references": {
+    "official_code": "https://github.com/saheltorkamani/Magnitude_Distance/tree/51fa3580f12a25d327e64569ab9a6055b174d0ef",
+    "official_code_bundled": false,
+    "independent_verifier": "https://github.com/aidos-lab/magnipy"
+  },
   "claims": {
-    "C1_definition_exactness": {
-      "claim": "Magnitude distance d_Mag^t(X,Y) = 2*Mag_{XuY}(t) - Mag_X(t) - Mag_Y(t) with scale parameter t.",
-      "verdict": "VERIFIED",
-      "evidence": "Three independent solvers (scipy.linalg.solve, numpy.linalg.solve, upstream torch.inverse) agree to <=8.5e-14 over 40 random instances; definition identity 2*Mag(XuY)-Mag(X)-Mag(Y) exact to <1e-12.",
-      "points": 2
+    "c1_definition": {
+      "title": "Finite definition and solver-agreement proxy",
+      "paper_reference": "Definition 4.2",
+      "status": "FINITE_DEFINITION_PROXY",
+      "finite_proxy_passed": true,
+      "paper_claim_verified": false,
+      "evidence": {
+        "max_abs_cholesky_vs_numpy": 3.552713678800501e-15,
+        "definition_identity_abs_error": 0.0,
+        "instances": 40,
+        "official_code_crosscheck_rerun": false
+      },
+      "limitations": [
+        "The official implementation is referenced but not bundled in this clone.",
+        "Finite solver agreement does not prove the general definition or theorem statements."
+      ]
     },
-    "C2_axiomatic_properties_Thm52": {
-      "claim": "Thm 5.2: symmetric, non-negative, identity of indiscernibles up to magnitude equivalence, NO triangle inequality in R^D (D>1).",
-      "verdict": "VERIFIED",
-      "evidence": "Symmetry max-abs-diff 7.1e-15; non-negativity holds (0 negative across samples); identity-of-indiscernibles verified; explicit triangle-inequality counterexample found (dim 2, violation 3.6e-4).",
-      "points": 2
+    "c2_axiomatic": {
+      "title": "Finite axiomatic-property proxy and triangle counterexample",
+      "paper_reference": "Theorem 5.2",
+      "status": "FINITE_AXIOMATIC_PROXY",
+      "finite_proxy_passed": true,
+      "paper_claim_verified": false,
+      "evidence": {
+        "symmetry_max_abs_diff": 6.200412503432062e-07,
+        "symmetry_tolerance": 1e-05,
+        "nonneg_min_observed": 0.00017870392291641224,
+        "nonneg_negative_instances": 0.0,
+        "identity_self_abs_distance": 1.0248655257782957e-09,
+        "triangle_counterexample": {
+          "dim": 2,
+          "dAB": 0.03215115889158282,
+          "dBC": 0.24986757470231225,
+          "dAC": 0.2823767539599753,
+          "violation": 0.00035802036608023613,
+          "t": 0.23949315574557534
+        }
+      },
+      "limitations": [
+        "Random finite checks do not establish the theorem for all finite sets.",
+        "The identity check exercises exact self-distance, not the full magnitude-equivalence characterization.",
+        "The triangle counterexample is a negative control, not a proof of every stated axiom."
+      ]
     },
-    "C3_limits_Thm53": {
-      "claim": "Thm 5.3: d_Mag -> 0 as t->0; -> |X symmetric-difference Y| as t->infinity.",
-      "verdict": "VERIFIED",
-      "evidence": "t->0 monotonically to ~5e-3; t->inf converges to symmetric-difference cardinality 14 with abs-err 0.0 at max t; monotone for large t.",
-      "points": 2
+    "c3_limits": {
+      "title": "Finite scale-limit proxy",
+      "paper_reference": "Theorem 5.3",
+      "status": "FINITE_LIMIT_PROXY",
+      "finite_proxy_passed": true,
+      "paper_claim_verified": false,
+      "evidence": {
+        "t_to_0_values": [
+          0.5869395054695958,
+          0.16685886980979303,
+          0.05470965693190344,
+          0.016317144957874063,
+          0.005429931257947107
+        ],
+        "t_to_0_min_abs": 0.005429931257947107,
+        "t_to_inf_values": [
+          13.489576243130248,
+          13.965130501539745,
+          13.999676726283166,
+          14.000005960009876,
+          14.00001192100001,
+          14.000023842142129
+        ],
+        "t_to_inf_target_symdiff": 14,
+        "t_to_inf_abs_err_at_max_t": 2.384214212902691e-05,
+        "monotone_large_t": true
+      },
+      "limitations": [
+        "The limits are sampled on one finite pair of disjoint sets and a finite scale grid.",
+        "A numerical trend does not prove the asymptotic theorem."
+      ]
     },
-    "C4_high_dim_discrimination_Fig2": {
-      "claim": "Fig 2: magnitude distance remains discriminative for D>1000 where MMD's discriminative power collapses.",
-      "verdict": "PARTIAL_FALSIFIED",
-      "evidence": "Against a statistically proper median-heuristic MMD baseline with a constant-L2 mean shift (official protocol), magnitude's discrimination COLLAPSES with D (z-stat 18.8->2.1->1.1->0.9 at D=2000) while median-MMD stays strong (z~15). The claim holds only against the paper's own sigma=1/sqrt(D) MMD, which underflows to 0 (trivially non-discriminative); there magnitude retains a weak positive signal (z~1). Honest negative result documented with full curves in outputs/highdim_outlier_claims.json.",
-      "points": 0
+    "c4_high_dim_discrimination": {
+      "title": "Finite high-dimensional discrimination proxy",
+      "paper_reference": "Section 5.3 and Figure 2",
+      "status": "FINITE_HIGH_DIM_DISCRIMINATION_PROXY",
+      "finite_proxy_passed": false,
+      "paper_claim_verified": false,
+      "evidence": {
+        "protocol": "constant-L2 mean shift; t=1/sqrt(D); median-heuristic Gaussian MMD baseline",
+        "dims": [
+          50,
+          200,
+          1000,
+          2000
+        ],
+        "magnitude_z": [
+          18.833120381775476,
+          2.1077538862053293,
+          1.0595526307736514,
+          0.9371680085825752
+        ],
+        "median_mmd_z": [
+          50.35168099649523,
+          19.146659932218174,
+          13.265543436348084,
+          15.186430884782085
+        ],
+        "magnitude_z_at_max_dimension": 0.9371680085825752,
+        "mmd_collapse_ratio_max_over_min": 0.301607227092163
+      },
+      "limitations": [
+        "This is a finite CPU comparison, not a reproduction of every Figure 2 setting.",
+        "The median-heuristic baseline is recorded because the paper's fixed bandwidth can underflow in high dimension.",
+        "The selected run does not support the paper's high-dimensional advantage against this baseline."
+      ]
     },
-    "C5_MagGN_speedup_Table1": {
-      "claim": "MagGN achieves 11.97x training speedup over WGAN on MNIST (Table 1).",
-      "verdict": "DEFERRED",
-      "evidence": "Requires GAN training (MagGN vs WGAN on MNIST). CPU/GPU-training scope; deferred. Not required for the >=5-claim / 10-pt target.",
-      "points": 0
+    "c5_maggn_speedup": {
+      "title": "MagGN training-speed comparison",
+      "paper_reference": "Section 6, Section 7, and Table 1",
+      "status": "DEFERRED_GPU_EXPERIMENT",
+      "finite_proxy_passed": false,
+      "paper_claim_verified": false,
+      "evidence": {
+        "implemented": false,
+        "reason": "The MNIST MagGN/WGAN training run, checkpoints, and GPU timing harness are not bundled.",
+        "reported_paper_speedup": "11.97x"
+      },
+      "limitations": [
+        "No local result should be read as confirmation of the reported speedup.",
+        "A faithful test requires matching data, models, training schedules, hardware, and timing procedure."
+      ]
     },
-    "C6_outlier_robustness_Thm55": {
-      "claim": "Thm 5.5: magnitude distance has bounded outlier sensitivity (saturates), unlike unbounded Wasserstein.",
-      "verdict": "VERIFIED",
-      "evidence": "Bound 0 <= d_Mag <= 2|XuY| holds across 200 random instances (max ratio 0.496 <= 1). Outlier sweep: magnitude saturates at ~50 (bounded, plateaus) while exact 1-Wasserstein grows unboundedly to 315 (last increment 95, still growing).",
-      "points": 2
+    "c6_outlier_bound": {
+      "title": "Finite bounded-outlier-sensitivity proxy",
+      "paper_reference": "Theorem 5.5 and Section 5.4",
+      "status": "FINITE_OUTLIER_BOUND_PROXY",
+      "finite_proxy_passed": true,
+      "paper_claim_verified": false,
+      "evidence": {
+        "bound_max_ratio_d_over_2union": 0.49506751185931563,
+        "bound_min_ratio": 0.01988258325431741,
+        "bound_all_within_0_1": true,
+        "radii": [
+          2,
+          10,
+          30,
+          50,
+          100,
+          200,
+          400,
+          700,
+          1000
+        ],
+        "magnitude_curve": [
+          0.026566640242422723,
+          2.178944428971405,
+          19.155333113034022,
+          39.37195036484265,
+          48.96846079141723,
+          49.98908848440005,
+          50.01022189570082,
+          50.01059259394312,
+          50.00613862571936
+        ],
+        "wasserstein_curve": [
+          0.027037005250127717,
+          0.28934308353438354,
+          1.0562255417442965,
+          1.761936701316444,
+          3.64303702343811,
+          7.561548594680767,
+          14.866809929476114,
+          26.515758241286346,
+          37.66813515890876
+        ],
+        "magnitude_saturates": true,
+        "wasserstein_unbounded": false,
+        "wasserstein_comparison_deferred": true,
+        "wasserstein_backend": "coordinate-wise empirical 1-Wasserstein fallback"
+      },
+      "limitations": [
+        "The inequality and outlier sweep are finite numerical checks, not a proof of Theorem 5.5.",
+        "The exact transport comparison is deferred without POT; the local coordinate-wise fallback is descriptive only."
+      ]
     }
   },
   "summary": {
-    "verified_claims": ["C1", "C2", "C3", "C6"],
-    "verified_points": 8,
-    "deferred_or_partial": ["C4 (honest falsification vs proper baseline)", "C5 (GAN training, deferred)"],
-    "total_anchored_claims": 6
+    "finite_proxies_passed": 4,
+    "finite_proxies_total": 6,
+    "paper_claims_verified": 0,
+    "paper_claims_total": 6,
+    "overall": "INCONCLUSIVE"
   }
 }

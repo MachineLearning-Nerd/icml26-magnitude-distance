@@ -1,16 +1,17 @@
-# Claim 6 — Outlier robustness
+# C6 — Outlier-bound proxy
 
+**Paper reference:** Theorem 5.5 and Section 5.4
 
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_7590a7af495c", "created_at": "2026-07-21T15:50:46+00:00", "title": "C6: Thm 5.5 bounded sensitivity — VERIFIED"}
--->
-**Claim:** magnitude distance has **bounded** outlier sensitivity (saturates), unlike **unbounded** Wasserstein.
+The finite probe checks the bound
+`0 <= d_Mag <= 2 |X union Y|` over 200 random cases and moves 10% of a
+five-dimensional sample through radii 2 to 1000.
 
-**VERIFIED on both parts.**
-- **Bound** `0 ≤ d_Mag ≤ 2|XuY|` holds across 200 random instances (max ratio 0.496 ≤ 1).
-- **Outlier sweep** (D=5, n=500, 10% outliers moved to radius R):
-  - Magnitude: `[0.03, 2.2, 19, 39, 49, 50, 50, 50, 50]` — **saturates** at ~50 (bounded; plateaus).
-  - Exact 1-Wasserstein (POT emd2): `[0.4, 2.4, 8.6, 15, 31, 62, 126, 220, 315]` — **grows unbounded** (last increment 95, still rising).
+- Maximum observed bound ratio: **0.495**
+- Bound check: **pass**
+- Magnitude curve plateaus near **50**
+- Exact POT transport comparison: **deferred**; POT is unavailable
+- Coordinate-wise fallback is recorded but not used to assert unbounded
+  optimal transport
 
-Magnitude is provably bounded (Theorem 5.5); Wasserstein is not. Evidence: `outputs/highdim_outlier_claims.json → C6`.
+Status: **FINITE_OUTLIER_BOUND_PROXY — pass**. This is a finite numerical
+bound/saturation check, not theorem proof.

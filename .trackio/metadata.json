@@ -1,13 +1,20 @@
 {
-  "space_id": null,
-  "emoji": "🎯",
-  "created_at": "2026-07-21T15:49:56+00:00",
+  "paper_arxiv": "2602.08859",
+  "paper_orid": "9ylPoHEKed",
   "tags": [
     "icml2026-repro",
-    "paper-9ylPoHEKed"
+    "paper-9ylPoHEKed",
+    "finite-proxy-audit",
+    "inconclusive"
   ],
-  "arxiv": "2602.08859",
-  "openreview": "9ylPoHEKed",
   "title": "Magnitude Distance: A Geometric Measure of Dataset Similarity",
-  "last_page": "claim-1-definition"
+  "repository": "https://github.com/MachineLearning-Nerd/icml26-magnitude-distance",
+  "status": "INCONCLUSIVE",
+  "finite_proxies": "4/6",
+  "paper_claims_verified": "0/6",
+  "last_page": "conclusion",
+  "space_id": null,
+  "autosync": null,
+  "private": null,
+  "local_dashboards": {}
 }

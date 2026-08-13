@@ -1,11 +1,13 @@
 # Negative controls
 
-
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_42befa6c9ece", "created_at": "2026-07-21T15:51:08+00:00", "title": "Falsification is as valuable as verification"}
--->
-Three deliberate negative controls / falsifications:
-1. **Triangle-inequality counterexample (C2):** explicitly constructed a configuration where `d(A,C) > d(A,B)+d(B,C)` — proving magnitude distance is NOT a metric (violation 3.6e-4). A false-positive control: if the triangle held, the claim would be wrong.
-2. **Bound-violation monitor (C6):** checked `d_Mag ≤ 2|XuY|` across 200 random instances; any violation would falsify Theorem 5.5. None found.
-3. **Proper-baseline falsification (C4):** replaced the paper's underflowing σ=1/√D MMD with the standard median-heuristic MMD; magnitude's high-D advantage disappears and its discrimination collapses. Reported as an honest negative result, not hidden.
+1. **Triangle inequality:** C2 searches for, and records, a dimension-2
+   counterexample. This prevents accidentally describing magnitude distance as
+   a metric.
+2. **High-dimensional baseline:** C4 replaces the paper's potentially
+   underflowing fixed-bandwidth comparison with median-heuristic MMD. The
+   claimed high-dimensional advantage does not survive this selected baseline.
+3. **Transport dependency:** C6 does not silently treat a coordinate-wise
+   fallback as exact optimal transport. The exact comparison remains deferred
+   without POT.
+4. **Paper-level flags:** the gate rejects any ledger that marks a paper claim
+   verified without the required full evidence.

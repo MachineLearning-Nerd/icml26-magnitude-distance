@@ -1,4 +1,4 @@
-"""Clean-room magnitude-distance core (paper: arXiv 2602.08859).
+"""Clean-room finite-proxy core for arXiv 2602.08859.
 
 Convention (matches official `saheltorkamani/Magnitude_Distance`):
   similarity      zeta_t(x,y) = exp(-t * ||x-y||_2)
@@ -6,28 +6,45 @@ Convention (matches official `saheltorkamani/Magnitude_Distance`):
   magnitude       Mag(X,t)   = sum_i w_i = 1^T Z^{-1} 1
   magnitude dist  d_Mag^t(X,Y) = 2*Mag(X u Y, t) - Mag(X,t) - Mag(Y,t)
 
-Implemented two independent solvers (scipy.linalg.solve and numpy.linalg.solve)
-and cross-checked against the upstream torch.inverse path (see verify_*.py).
+Implemented two independent local numerical paths (Cholesky factorization and
+direct ``numpy.linalg.solve``).  The cited upstream implementation is not
+bundled; the verification records therefore remain finite numerical proxies.
 """
 from __future__ import annotations
 import numpy as np
-from scipy.linalg import solve as _scipy_solve
+
+
+def pairwise_distances(points: np.ndarray, other: np.ndarray | None = None) -> np.ndarray:
+    """Compute Euclidean distances in row blocks without an O(n^2 d) tensor."""
+    points = np.asarray(points, dtype=np.float64)
+    other = points if other is None else np.asarray(other, dtype=np.float64)
+    point_sq = np.sum(points * points, axis=1)
+    other_sq = np.sum(other * other, axis=1)
+    result = np.empty((len(points), len(other)), dtype=np.float64)
+    block = 128
+    for start in range(0, len(points), block):
+        stop = min(start + block, len(points))
+        squared = (
+            point_sq[start:stop, None]
+            + other_sq[None, :]
+            - 2.0 * points[start:stop] @ other.T
+        )
+        result[start:stop] = np.sqrt(np.maximum(squared, 0.0))
+    return result
 
 
 def similarity(points: np.ndarray, t: float) -> np.ndarray:
-    points = np.asarray(points, dtype=np.float64)
-    # Pairwise Euclidean distances. For high-dimensional / large point sets the
-    # broadcast `points[:,None,:]-points[None,:,:]` materializes an O(n^2 * d)
-    # tensor (16 GB at n=1000, d=2000); scipy.spatial.distance.cdist computes
-    # the identical distances in C with only an O(n^2) footprint. cdist is an
-    # independent implementation of ||x-y||, which strengthens (not weakens)
-    # the cross-solver verification.
-    from scipy.spatial.distance import cdist
-    d = cdist(points, points)
-    return np.exp(-t * d)
+    """Return the paper's exponential similarity matrix."""
+    return np.exp(-t * pairwise_distances(points))
 
 
-def mag_weights(points: np.ndarray, t: float, solver: str = "scipy",
+def _cholesky_solve(matrix: np.ndarray, rhs: np.ndarray) -> np.ndarray:
+    lower = np.linalg.cholesky(matrix)
+    y = np.linalg.solve(lower, rhs)
+    return np.linalg.solve(lower.T, y)
+
+
+def mag_weights(points: np.ndarray, t: float, solver: str = "numpy",
                 ridge_fallback: float = 1e-9) -> np.ndarray:
     """Weighting vector w solving Z w = 1.
 
@@ -40,25 +57,32 @@ def mag_weights(points: np.ndarray, t: float, solver: str = "scipy",
     Z = similarity(points, t)
     ones = np.ones(Z.shape[0])
     try:
-        if solver == "scipy":
-            return _scipy_solve(Z, ones, assume_a="gen")
+        if solver in ("cholesky", "scipy"):
+            return _cholesky_solve(Z, ones)
         elif solver == "numpy":
             return np.linalg.solve(Z, ones)
         raise ValueError(solver)
-    except (np.linalg.LinAlgError, Exception):
+    except (np.linalg.LinAlgError, ValueError):
         Zr = Z + ridge_fallback * np.eye(Z.shape[0])
-        return (_scipy_solve(Zr, ones) if solver == "scipy"
-                else np.linalg.solve(Zr, ones))
+        if solver in ("cholesky", "scipy"):
+            try:
+                return _cholesky_solve(Zr, ones)
+            except np.linalg.LinAlgError:
+                return np.linalg.lstsq(Zr, ones, rcond=None)[0]
+        try:
+            return np.linalg.solve(Zr, ones)
+        except np.linalg.LinAlgError:
+            return np.linalg.lstsq(Zr, ones, rcond=None)[0]
 
 
-def magnitude(points: np.ndarray, t: float, solver: str = "scipy") -> float:
+def magnitude(points: np.ndarray, t: float, solver: str = "numpy") -> float:
     """Mag(X,t) = sum of weighting vector = 1^T Z^{-1} 1."""
     w = mag_weights(points, t, solver=solver)
     return float(w.sum())
 
 
 def magnitude_distance(X: np.ndarray, Y: np.ndarray, t: float,
-                       solver: str = "scipy") -> float:
+                       solver: str = "numpy") -> float:
     """Paper definition (Theorem 5.1 / claim C1): 2*Mag(XuY) - Mag(X) - Mag(Y)."""
     XY = np.vstack([X, Y])
     return float(2.0 * magnitude(XY, t, solver) - magnitude(X, t, solver)
@@ -68,9 +92,8 @@ def magnitude_distance(X: np.ndarray, Y: np.ndarray, t: float,
 def mmd2_u(X: np.ndarray, Y: np.ndarray) -> float:
     """Unbiased squared MMD with Gaussian kernel bandwidth = median heuristic
     (independent baseline for the high-dimensional discrimination claim)."""
-    from scipy.spatial.distance import cdist
     X = np.asarray(X, dtype=np.float64); Y = np.asarray(Y, dtype=np.float64)
-    D = cdist(np.vstack([X, Y]), np.vstack([X, Y]))
+    D = pairwise_distances(np.vstack([X, Y]))
     med = np.median(D[D > 0]) if np.any(D > 0) else 1.0
     g = np.exp(-(D ** 2) / (2.0 * med ** 2))
     n, m = len(X), len(Y)

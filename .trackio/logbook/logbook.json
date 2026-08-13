@@ -1,17 +1,19 @@
 {
   "schema_version": 1,
-  "title": "Repro - Magnitude Distance (arXiv 2602.08859)",
+  "title": "Finite-proxy audit — Magnitude Distance (arXiv 2602.08859)",
   "emoji": "🎯",
   "space_id": null,
   "paper": null,
   "tags": [
     "icml2026-repro",
-    "paper-9ylPoHEKed"
+    "paper-9ylPoHEKed",
+    "finite-proxy-audit",
+    "inconclusive"
   ],
-  "updated_at": "2026-07-21T15:51:14+00:00",
+  "updated_at": "2026-08-13T00:00:00+00:00",
   "root": {
     "slug": "index",
-    "title": "Repro - Magnitude Distance (arXiv 2602.08859)",
+    "title": "Finite-proxy audit — Magnitude Distance (arXiv 2602.08859)",
     "file": "pages/index.md",
     "children": [
       {
@@ -21,44 +23,56 @@
         "children": []
       },
       {
+        "slug": "claims",
+        "title": "Claim ledger",
+        "file": "pages/claims/page.md",
+        "children": []
+      },
+      {
+        "slug": "evidence",
+        "title": "Evidence production",
+        "file": "pages/evidence/page.md",
+        "children": []
+      },
+      {
         "slug": "claim-1-definition",
-        "title": "Claim 1 — Definition",
+        "title": "C1 — Definition",
         "file": "pages/claim-1-definition/page.md",
         "children": []
       },
       {
         "slug": "claim-2-axiomatic",
-        "title": "Claim 2 — Axiomatic",
+        "title": "C2 — Axiomatic proxy",
         "file": "pages/claim-2-axiomatic/page.md",
         "children": []
       },
       {
         "slug": "claim-3-limits",
-        "title": "Claim 3 — Limits",
+        "title": "C3 — Limits",
         "file": "pages/claim-3-limits/page.md",
         "children": []
       },
       {
         "slug": "claim-4-high-dim-discrimination",
-        "title": "Claim 4 — High-dim discrimination",
+        "title": "C4 — High-dimensional proxy",
         "file": "pages/claim-4-high-dim-discrimination/page.md",
         "children": []
       },
       {
         "slug": "claim-5-maggn-speedup",
-        "title": "Claim 5 — MagGN speedup",
+        "title": "C5 — MagGN experiment",
         "file": "pages/claim-5-maggn-speedup/page.md",
         "children": []
       },
       {
         "slug": "claim-6-outlier-robustness",
-        "title": "Claim 6 — Outlier robustness",
+        "title": "C6 — Outlier-bound proxy",
         "file": "pages/claim-6-outlier-robustness/page.md",
         "children": []
       },
       {
         "slug": "methods",
-        "title": "Methods",
+        "title": "Methods and scope",
         "file": "pages/methods/page.md",
         "children": []
       },
@@ -69,6 +83,12 @@
         "children": []
       },
       {
+        "slug": "verification-run",
+        "title": "Verification run",
+        "file": "pages/verification-run/page.md",
+        "children": []
+      },
+      {
         "slug": "conclusion",
         "title": "Conclusion",
         "file": "pages/conclusion/page.md",
@@ -76,6 +96,6 @@
       }
     ]
   },
-  "agent_view_tokens": 3035,
-  "revision": "1784649074562877249"
+  "agent_view_tokens": 0,
+  "revision": "normalized-2026-08-13"
 }

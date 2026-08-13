@@ -1,13 +1,12 @@
 {
-  "D": 2,
-  "t": 0.6291576276151066,
-  "structure": "generic random",
-  "sizes": [
-    4,
-    3,
-    4
-  ],
-  "dAC": 1.128062373852114,
-  "dAB+dBC": 1.1066327527524074,
-  "violation": 0.021429621099706697
+  "source": "repro/src/verify_core_claims.py",
+  "paper_reference": "Theorem 5.2: no triangle inequality in dimension greater than one",
+  "counterexample": {
+    "dim": 2,
+    "dAB": 0.03215115889158282,
+    "dBC": 0.24986757470231225,
+    "dAC": 0.2823767539599753,
+    "violation": 0.00035802036608023613,
+    "t": 0.23949315574557534
+  }
 }
